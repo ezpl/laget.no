@@ -1,5 +1,8 @@
 # laget.no
 
+> Se også [CLAUDE.md](CLAUDE.md) for arkitektur, faste regler og kjente
+> fallgruver — les den først ved arbeid på koden.
+
 Kildekoden for **www.laget.no** — et personlig nettsted med «informasjon og
 nyttige ting», ett tema om gangen. Startsiden er en **Blazor WebAssembly**-app
 (C#) i kode-editor-stil; hvert tema er sin egen mappe.
