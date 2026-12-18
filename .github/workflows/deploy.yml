@@ -40,10 +40,19 @@ jobs:
           # SPA-fallback: ukjente stier (f.eks. /tema ved direktelenke) -> appen
           cp publish/wwwroot/index.html publish/wwwroot/404.html
 
+      # upload-pages-artifact utelater skjulte mapper (.well-known). Pakker derfor selv.
+      - name: Package Pages artifact
+        run: |
+          tar --dereference --hard-dereference --directory publish/wwwroot \
+            -cf "$RUNNER_TEMP/artifact.tar" .
+
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-artifact@v4
         with:
-          path: publish/wwwroot
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
 
   deploy:
     needs: build
